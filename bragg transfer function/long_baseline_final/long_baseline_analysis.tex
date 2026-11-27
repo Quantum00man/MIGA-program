@@ -1,0 +1,157 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,hyperref}
+\usepackage{siunitx}
+\sisetup{detect-all}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\usepackage{xcolor}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Hatom}{H_{\mathrm{AI}}}
+\newcommand{\td}{\tau_{\mathrm d}}
+\title{自由空间长基线布拉格原子干涉仪的脉冲重叠与相位响应}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{模型与参数}
+本文考虑单频激光经反射镜返回后，在原子处形成反向传播光场的自由空间布拉格干涉仪。入射光强的脉冲序列为 $\pi/2$--$\pi$--$\pi/2$，其标称宽度依次为 $\SI{30}{\micro\second}$、$\SI{60}{\micro\second}$ 和 $\SI{30}{\micro\second}$；方波宽度指持续时间，高斯脉冲宽度指光强的半高全宽。三个脉冲的入射中心时刻分别为 $0$、$T$ 和 $2T$，其中 $T=\SI{250}{\milli\second}$。布拉格阶数取 $n=1$，原子到反射镜的单程距离分别取 $L=\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$ 和 $\SI{3}{\kilo\metre}$。各脉冲的形状和输入峰值在改变距离时固定；方波与高斯波分别在零延迟时标定至目标脉冲面积，因而两种形状的标称峰值有效 Rabi 频率并不相同。本比较因此考察的是\emph{各自零延迟标定后、输入不随距离补偿}的条件，而非两种形状峰值完全相同的条件。
+
+设光在原子与反射镜之间的往返传播延迟为 $\td=2L/c$，其中 $c$ 为真空光速。忽略反射损耗与额外光路延迟，取原子处入射光强包络为 $I(t)$，反射光强包络为 $I(t-\td)$。在现有有效二能级模型中，两束光共同产生的双光子有效 Rabi 频率写为
+\begin{equation}
+ \Omega_{\mathrm{eff}}(t)=\Omega_{\mathrm{in}}
+ \frac{\sqrt{I(t)I(t-\td)}}{I_{\mathrm{pk}}},
+ \qquad
+ \Theta_j=\int_{\text{pulse }j}\Omega_{\mathrm{eff}}(t)\,\dd t .
+ \label{eq:overlap}
+\end{equation}
+式中 $I_{\mathrm{pk}}$ 为入射光强峰值，$\Omega_{\mathrm{in}}$ 为相应零延迟输入峰值有效 Rabi 频率。这里采用固定输入模型，即不随 $L$ 对重叠后的脉冲面积进行补偿。原子动力学由共振有效二能级传播子描述，模型未包含完整的多动量态布拉格衍射、速度分布和失谐、衍射相位及光学腔动力学。下述结果因此限于这一明确的模型边界。
+
+\section{传播延迟与三脉冲重叠}
+图~\ref{fig:sequence} 比较了三种距离下的完整入射、反射及有效 Rabi 包络。各脉冲的局部时间尺度按比例显示，而相邻脉冲之间的自由演化间隔被压缩，因此图上的间隔不代表实际的 $\SI{250}{\milli\second}$。随着 $L$ 增大，反射脉冲相对于入射脉冲延迟，两个光场的共同作用区间发生变化。$L=\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$ 和 $\SI{3}{\kilo\metre}$ 对应的往返延迟分别约为 $\SI{1.001}{\micro\second}$、$\SI{6.671}{\micro\second}$ 和 $\SI{20.014}{\micro\second}$。
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.94\linewidth]{01_three_pulse_sequence.pdf}
+ \caption{不同原子--反射镜距离下的三脉冲重叠。每个坐标系包含完整的 $\pi/2$--$\pi$--$\pi/2$ 序列；两列分别为方波和高斯波，三行分别对应 $L=\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$ 和 $\SI{3}{\kilo\metre}$。灰色实线和虚线表示归一化入射光强与反射光强，彩色实线表示相对零延迟输入峰值归一化的有效 Rabi 包络。横轴中的自由演化间隔经过压缩。}
+ \label{fig:sequence}
+\end{figure}
+
+对于持续时间为 $\tau$ 的方波，在 $\td<\tau$ 时共同作用时间为 $\tau-\td$，因此固定输入条件下有效脉冲面积满足
+\begin{equation}
+ \frac{\Theta_{\mathrm{sq}}(L)}{\Theta_{\mathrm{sq}}(0)}
+ =1-\frac{\td}{\tau}.
+ \label{eq:squarearea}
+\end{equation}
+当 $L=\SI{3}{\kilo\metre}$ 时，$\SI{30}{\micro\second}$ 与 $\SI{60}{\micro\second}$ 脉冲的重叠宽度分别仅约为 $\SI{9.986}{\micro\second}$ 和 $\SI{39.986}{\micro\second}$。方波的重叠峰值不变，但有效作用时间缩短。对于标准差为 $\sigma$ 的高斯光强脉冲，两高斯包络的几何平均仍为高斯函数；在忽略有限截断尾部时，其中心推迟 $\td/2$，峰值及面积按相同因子衰减：
+\begin{equation}
+ \frac{\Theta_{\mathrm G}(L)}{\Theta_{\mathrm G}(0)}
+ \simeq \exp\!\left(-\frac{\td^2}{8\sigma^2}\right),
+ \qquad \sigma=\frac{\tau_{\mathrm{FWHM}}}{2\sqrt{2\ln2}} .
+ \label{eq:gaussarea}
+\end{equation}
+数值程序对入射和反射的高斯包络分别采用 $\pm6\sigma$ 截断，并在实际重叠范围内积分；式~\eqref{eq:gaussarea} 是便于理解的无限支撑近似。与方波的线性缩短相比，高斯重叠在本参数区间中保留了更大的有效面积。
+
+\section{有限脉冲相位传递函数}
+\subsection{定义和读出归一化}
+利用灵敏度函数可以将原子处两束光的局部相对相位扰动与干涉仪输出联系起来\cite{Cheinet2008,Canuel2018}。本计算的灵敏度函数 $s(t)$ 由二能级传播子对微小相位阶跃的响应数值求得，并以当前脉冲面积下的输出概率条纹局部斜率归一化。采用傅里叶约定 $\mathcal F[x](f)=\int x(t)e^{-\ii2\pi ft}\dd t$，无量纲原子相位传递函数为
+\begin{equation}
+ \Hatom(f)=n\,\mathcal F\!\left[\frac{\dd s}{\dd t}\right]
+ =n\,\ii 2\pi f\int s(t)e^{-\ii2\pi ft}\,\dd t .
+ \label{eq:H}
+\end{equation}
+图~\ref{fig:transfer} 上排显示 $|\Hatom|^2$ 的低频逐频率结果，下排显示 $|\Hatom|^2$ 在频率窗口内的局部平均。为解析快速干涉振荡，下排使用宽度 $\Delta f=1/T=\SI{4}{\hertz}$ 的窗口；它是对功率传递的可视化平均，并非新的物理滤波器。低频谷底附近进行了自适应频率加密；对数纵轴的显示下限为 $10^{-10}$，故低于该边界的响应不显示其实际深度。
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.98\linewidth]{02_atomic_transfer.pdf}
+ \caption{局部相对光相位到原子干涉仪相位的无量纲传递函数。三列依次为 $L=\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$ 和 $\SI{3}{\kilo\metre}$；蓝色与橙色分别表示方波与高斯波。上排为低频 $|\Hatom|^2$，下排为高频范围内 $\SI{4}{\hertz}$ 窗口的局部平均 $\langle|\Hatom|^2\rangle$。两排均采用对数坐标。}
+ \label{fig:transfer}
+\end{figure}
+
+\subsection{长基线下的低频差异}
+低频差异可以从灵敏度函数在两段自由演化期间的平台值理解。以第一、第二自由演化区间的值分别记作 $s_1$ 和 $s_2$。由于本例中脉冲宽度远小于 $T$，在 $2\pi fT\ll1$ 时，式~\eqref{eq:H} 给出近似关系
+\begin{equation}
+ \Hatom(f)\simeq n\,\ii2\pi f\,T(s_1+s_2),
+ \label{eq:low}
+\end{equation}
+其中忽略了脉冲有限宽度和高阶频率项。理想 $\pi/2$--$\pi$--$\pi/2$ 序列具有 $s_1\simeq+1$、$s_2\simeq-1$，两自由演化区间的零阶积分近似抵消；当 $s_1+s_2$ 偏离零时，该抵消减弱。式~\eqref{eq:low} 是 $f\to0$ 的渐近描述；在具体有限频率处，尤其在 $s_1+s_2$ 很小时，还须保留更高阶项与有限脉冲贡献。
+
+表~\ref{tab:diagnostics} 给出由当前代码直接计算的面积、平台值和所选工作点的输出概率条纹斜率 $m$，相应的时间域曲线见图~\ref{fig:sensitivity}。$L=\SI{150}{\metre}$ 时，两种形状的平台均接近 $+1$ 和 $-1$，因此低频曲线接近。$L=\SI{1}{\kilo\metre}$ 时，方波平台不平衡已比高斯波明显，图中低频幅度开始分离。$L=\SI{3}{\kilo\metre}$ 时，方波的两个平台约为 $-0.996$ 和 $-1.000$，而高斯波约为 $+1.149$ 和 $-1.000$。在这一归一化模型中，前者的自由演化贡献在极低频不再近似抵消，后者则仍部分抵消，因而方波的低频 $|\Hatom|^2$ 较大。例如在 $\SI{0.1}{\hertz}$ 处，方波和高斯波分别约为 $9.75\times10^{-2}$ 和 $1.24\times10^{-3}$。这些数值对应给定有限频率，并非直接以式~\eqref{eq:low} 的首项代替完整计算。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{固定输入模型的数值诊断。$\Theta_{1,2}$ 分别为首个和中间脉冲面积，$m$ 为代码选定工作点处输出概率对末脉冲相位的有符号斜率；$s_1,s_2$ 为以该斜率归一化的两个自由演化平台值。}
+ \label{tab:diagnostics}
+ \begin{tabular}{llrrrrr}\toprule
+ 形状 & $L$ (m) & $\Theta_1/\pi$ & $\Theta_2/\pi$ & $m$ & $s_1$ & $s_2$\\\midrule
+ 方波 & 150 & 0.4833 & 0.9833 & 0.4966 & 1.0041 & $-1.0000$\\
+ 方波 & 1000 & 0.3888 & 0.8888 & 0.3597 & 1.2271 & $-1.0000$\\
+ 方波 & 3000 & 0.1664 & 0.6664 & $-0.1252$ & $-0.9962$ & $-1.0000$\\
+ 高斯 & 150 & 0.4996 & 0.9998 & 0.5000 & 1.0000 & $-1.0000$\\
+ 高斯 & 1000 & 0.4832 & 0.9915 & 0.4977 & 1.0018 & $-1.0000$\\
+ 高斯 & 3000 & 0.3673 & 0.9258 & 0.3639 & 1.1487 & $-1.0000$\\\bottomrule
+ \end{tabular}
+\end{table}
+
+这些平台值还受到读出归一化的影响。具体地，程序以数值相位阶跃引起的输出概率变化除以 $m$ 来定义等效相位响应；$m$ 的理想幅值约为 $0.5$，而 $\SI{3}{\kilo\metre}$ 方波为约 $-0.125$。斜率变小并变号表明该工作点的读出条件已经显著改变，因此归一化响应较大不能单独解释为更好的相位测量能力。对于非理想三脉冲，输出概率还可能包含不属于理想单一 Mach--Zehnder 相位的贡献；这里的 $\Hatom$ 应理解为代码所定义工作点附近的线性化、相位归一化响应。
+
+\subsection{长基线方波的高频隆起}
+图~\ref{fig:transfer} 下排显示，在 $\SI{3}{\kilo\metre}$ 条件下，方波的局部平均功率响应在下降之前先有一个隆起。将式~\eqref{eq:H} 按三个相互分离的脉冲区间分解为 $\Hatom=H_1+H_2+H_3$，其中
+\begin{equation}
+ H_j(f)=n\int_{\text{pulse }j}\frac{\dd s}{\dd t}
+ e^{-\ii2\pi ft}\,\dd t .
+ \label{eq:pulseH}
+\end{equation}
+每个 $H_j$ 不仅取决于脉冲前后的平台差，还取决于脉冲期间 $s(t)$ 的具体演化。频率足够低时，中间脉冲内不同时间段的贡献近似按同一相位相加，主要由平台差 $s_2-s_1$ 决定；当 $2\pi f\tau_{\mathrm{ov}}$ 不再很小，脉冲内部不同时间点的傅里叶相位不同，原有抵消会改变。
+
+在 $\SI{3}{\kilo\metre}$ 方波算例中，中间脉冲前后平台分别接近 $-0.996$ 和 $-1.000$，净平台变化很小，但这并不意味着脉冲内部的灵敏度函数保持恒定。图~\ref{fig:sensitivity}(d) 的局部放大显示，方波灵敏度在脉冲内部先降至约 $-1.995$，随后回到第二个平台。对代码的脉冲内响应进行分段数值积分，得到中间脉冲贡献 $|H_2|$ 在约 $\SI{100}{\hertz}$ 时为 $0.017$，在 $\SI{10}{\kilo\hertz}$ 时约为 $1.40$，在 $\SI{20}{\kilo\hertz}$ 时约为 $1.66$。同时首末脉冲的贡献仍非零。由此可见，该频段中的中间脉冲贡献重新变得显著，是当前模型中局部平均曲线隆起的直接解释。与之相应，方波的局部平均 $|\Hatom|^2$ 在约 $\SI{100}{\hertz}$、$\SI{10}{\kilo\hertz}$ 和 $\SI{20}{\kilo\hertz}$ 处分别约为 $1.99$、$3.89$ 和 $4.49$；进一步升频至 $\SI{40}{\kilo\hertz}$ 时约为 $1.25$。这些数值均对应 $\SI{4}{\hertz}$ 局部窗口，而非单一频率的瞬时峰值。
+
+方波的突变边沿使有限脉冲频域响应呈现较明显的振荡旁瓣；在本例中，高斯包络更平滑，局部平均响应在高频衰减更快。隆起所处频率由有效脉冲持续时间、实际面积及各脉冲响应共同决定，而非仅由传播延迟滤波器决定。上述分段解释依据的是当前二能级程序的灵敏度函数；它并未证明多动量态布拉格系统中隆起的定量位置和幅度保持不变。
+
+\subsection{与激光频率噪声及引力波响应的关系}
+图~\ref{fig:transfer} 展示的是原子对\emph{局部两束光相对相位}的响应。恒定光程产生的静态相对相位可视为偏置，而随时间变化的光源相位或频率仍通过传播延迟形成相对相位扰动。在固定反射镜、单次自由空间往返且没有额外光学路径或腔响应的简化条件下，光源相位到原子相位的传递函数还应包含
+\begin{equation}
+ D_{\mathrm d}(f)=1-e^{-\ii2\pi f\td},\qquad
+ H_{\phi,\mathrm{src}}=\Hatom D_{\mathrm d},\qquad
+ H_{\nu}=\frac{\Hatom D_{\mathrm d}}{\ii f},
+ \label{eq:noise}
+\end{equation}
+其中激光频率噪声以 $\si{\hertz}$ 表示，$H_{\nu}$ 的单位为 $\si{\radian\per\hertz}$。对于频率噪声单边功率谱 $S_{\nu}$，输出相位功率谱为 $S_{\Phi}=|H_{\nu}|^2S_{\nu}$。传播延迟既影响脉冲重叠和 $\Hatom$，也通过 $D_{\mathrm d}$ 影响源相位噪声的取样；这两个作用需要分别保留。
+
+引力波对光传播和原子相位的作用取决于传播方向、偏振、几何、参考坐标及测量组合。若未建立从应变 $h$ 到局部相对相位的具体响应，就不能将图~\ref{fig:transfer} 的 $|\Hatom|^2$ 或式~\eqref{eq:noise} 的激光频率噪声响应直接视为引力波应变传递函数。因而，本结果首先用于分析指定自由空间反射模型下的脉冲重叠和局部相位过滤；引力波响应和最终噪声预算需在明确几何与读出方案后另行建立。
+
+\section{有效脉冲面积随距离的变化}
+图~\ref{fig:area} 展示了有效面积随距离的连续变化。零延迟时，两种形状均分别满足 $\Theta_{\pi/2}=\pi/2$ 与 $\Theta_{\pi}=\pi$。对于 $L=\SI{3}{\kilo\metre}$，方波的首末脉冲面积降至约 $0.166\pi$，中间脉冲降至约 $0.666\pi$；高斯脉冲的相应值约为 $0.367\pi$ 和 $0.926\pi$。这一差异直接说明，输入功率固定时，增大原子--反射镜距离会使实际旋转角偏离标称值，而且偏离程度取决于脉冲形状和宽度。
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.88\linewidth]{03_pulse_area_vs_distance.pdf}
+ \caption{固定输入条件下有效脉冲面积随原子--反射镜距离变化。实线和虚线分别对应标称 $\pi/2$ 和 $\pi$ 脉冲；蓝色与橙色分别表示方波和高斯波。竖线标示 $\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$ 和 $\SI{3}{\kilo\metre}$。纵轴为有效面积除以 $\pi$。}
+ \label{fig:area}
+\end{figure}
+
+\section{灵敏度函数的时间域比较}
+图~\ref{fig:sensitivity} 给出了与图~\ref{fig:transfer} 相同参数下的 $s(t)$。在相位阶跃发生时刻 $t$，令 $\delta\phi$ 表示该时刻及其后局部光相对相位上的微小阶跃，$P$ 为输出概率；采用程序的符号约定，灵敏度函数定义为
+\begin{equation}
+ s(t)=-\frac{1}{m}\left.\frac{\partial P}{\partial(\delta\phi)}\right|_{\delta\phi=0},
+ \qquad
+ m=\left.\frac{\partial P}{\partial\phi_3}\right|_{(\phi_1,\phi_2,\phi_3)=(0,0,\pi/2)} ,
+ \label{eq:sensitivity_definition}
+\end{equation}
+其中 $\phi_3$ 是末脉冲相位。计算使用每组实际脉冲面积对应的 $m$；因此不同距离的曲线均表示各自工作点附近的相位归一化响应。脉冲外的相对相位阶跃作用不再随阶跃时刻改变，形成图中的自由演化平台；脉冲期间原子状态继续旋转，$s(t)$ 的时间变化则决定有限脉冲的高频过滤作用。
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.96\linewidth]{04_sensitivity_function.pdf}
+ \caption{固定输入下的相位归一化灵敏度函数。\textbf{(a--c)} 完整序列分别对应 $L=\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$ 和 $\SI{3}{\kilo\metre}$；横轴的 $0$、$T$ 和 $2T$ 为入射脉冲中心，$T=\SI{250}{\milli\second}$。\textbf{(d)} $L=\SI{3}{\kilo\metre}$ 时中间脉冲的局部时间放大，横轴以入射脉冲中心 $T$ 为零。蓝色实线和橙色虚线分别对应方波和高斯波。灵敏度使用各工况自身的输出概率条纹斜率归一化。}
+ \label{fig:sensitivity}
+\end{figure}
+
+图~\ref{fig:sensitivity}(a) 中两种脉冲均接近理想的平台变化；图~\ref{fig:sensitivity}(b) 中方波第一平台高于高斯波，显示非理想脉冲面积和归一化对响应的影响。图~\ref{fig:sensitivity}(c) 的 $\SI{3}{\kilo\metre}$ 方波两平台几乎同号，对应低频自由演化积分抵消的减弱；由于完整序列的横轴跨度为 $2T$，微秒尺度的中间脉冲只能显示为窄线。图~\ref{fig:sensitivity}(d) 展示同一脉冲内部的非单调变化：方波曲线先下降再回升，使低频下近似抵消的脉冲内贡献在更高频率因傅里叶相位差而重新显现。这为图~\ref{fig:transfer}(f) 的高频隆起提供时间域证据，但不意味着已完成对实际多动量态系统的实验验证。
+
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Cheinet2008} P.~Cheinet, B.~Canuel, F.~Pereira Dos Santos, A.~Gauguet, F.~Yver-Leduc and A.~Landragin, Measurement of the sensitivity function in a time-domain atomic interferometer, \emph{IEEE Transactions on Instrumentation and Measurement} \textbf{57}, 1141--1148 (2008), \href{https://doi.org/10.1109/TIM.2007.915148}{doi:10.1109/TIM.2007.915148}.
+\bibitem{Canuel2018} B.~Canuel \emph{et al.}, Exploring gravity with the MIGA large scale atom interferometer, \emph{Scientific Reports} \textbf{8}, 14064 (2018), \href{https://doi.org/10.1038/s41598-018-32165-z}{doi:10.1038/s41598-018-32165-z}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,xcolor,hyperref,siunitx}
+\sisetup{detect-all}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\td}{\tau_{\mathrm d}}
+\title{固定峰值光强下的长基线布拉格脉冲宽度补偿}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+单频反射式布拉格原子干涉仪中，反射光相对于入射光的传播延迟会改变两束光在原子处的时间重叠，使实际脉冲跃迁概率偏离零延迟时的标定值。本文在固定输入峰值光强和中间脉冲宽度的条件下，通过等量调整首末 splitter 脉冲的宽度，匹配单脉冲跃迁概率关系 $P_{\mathrm M}=2P_{\mathrm S}$。基于共振有效二能级模型，对方波与高斯光强脉冲在 $\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$、$\SI{3}{\kilo\metre}$ 和 $\SI{10}{\kilo\metre}$ 下的匹配宽度进行计算。该方法保持首末脉冲对称，但概率比例本身不保证完全消除非理想路径；主路径相位响应和实际总读出需要分别评估。
+\end{abstract}
+
+\section{问题与计算条件}
+考虑单频激光经远端反射后，在原子位置形成两束反向传播的光。对每个原子--反射镜单程距离 $L$ 独立标定脉冲；距离并非同时由同一组脉宽驱动的多传感器位置。三脉冲输入序列的中心时刻取 $0$、$T$ 和 $2T$，并令 $T=\SI{250}{\milli\second}$、布拉格阶数 $n=1$。原始输入宽度为 $30$--$60$--$\SI{30}{\micro\second}$。其中方波宽度指持续时间，高斯脉冲宽度指\emph{输入光强}的半高全宽（FWHM）。
+
+对每一种脉冲形状，首先在零传播延迟的参考条件下设置相同输入峰值，使 $\SI{30}{\micro\second}$ 脉冲面积为 $\pi/2$、$\SI{60}{\micro\second}$ 脉冲面积为 $\pi$；随后改变距离或 splitter 宽度时均保持该形状各脉冲的输入峰值不变。两种形状分别采用零延迟标定：方波和高斯波的参考有效双光子峰值 Rabi 频率分别为 $\Omega_0/(2\pi)\simeq\SI{8.3333}{\kilo\hertz}$ 和 $\SI{7.8286}{\kilo\hertz}$。因此，下述结果比较的是各自参考峰值固定的方案，\emph{并未假定方波与高斯波已经具有相同的绝对光功率}。
+
+原子与反射镜之间的往返延迟为
+\begin{equation}
+ \td=\frac{2L}{c},
+ \label{eq:delay}
+\end{equation}
+其中 $c$ 为真空光速。设原子处入射与反射光强包络分别为 $I(t)$ 和 $I(t-\td)$，忽略反射损耗、光束传播引起的空间变化和其他路径延迟。在当前一阶有效二能级模型中，原子处有效 Rabi 频率及脉冲面积写为
+\begin{equation}
+ \Omega_{\mathrm{eff}}(t)=\Omega_0
+ \frac{\sqrt{I(t)I(t-\td)}}{I_0},
+ \qquad
+ \Theta=\int_{-\infty}^{\infty}\Omega_{\mathrm{eff}}(t)\,\dd t,
+ \label{eq:omega}
+\end{equation}
+其中 $I_0$ 为输入峰值光强。有限脉冲形状影响有效相位响应及效率，是原子干涉仪脉冲设计的重要因素\cite{Cheinet2008,Fang2018}。
+
+以从相应初态出发的\emph{单个脉冲}跃迁概率为标定量，理想共振二能级模型给出
+\begin{equation}
+ P=\sin^2\!\left(\frac{\Theta}{2}\right).
+ \label{eq:probability}
+\end{equation}
+实际实验所测总跃迁比例是对原子云的积分，可能受到速度分布、空间光强分布、失谐和其他动量态的影响；式~\eqref{eq:probability} 在这里用作模型计算，而不是对集体测量的无条件假设\cite{Siemss2020,Jenewein2022}。
+
+\section{固定光强下的脉冲宽度匹配方法}
+本方案固定中间 mirror 的输入宽度 $w_{\mathrm M}=\SI{60}{\micro\second}$，并保持输入峰值光强不变；首末 splitter 使用相同的输入形状和宽度 $w_{\mathrm S}$。目标并非要求面积之比为 $1:2$，而是要求\emph{单脉冲跃迁概率}满足
+\begin{equation}
+ \boxed{P_{\mathrm M}(L)=2P_{\mathrm S}(L,w_{\mathrm S}).}
+ \label{eq:target}
+\end{equation}
+计算先由固定的 $\SI{60}{\micro\second}$ mirror 脉冲求出 $P_{\mathrm M}(L)$，再扫描 splitter 输入宽度，寻找 $P_{\mathrm S}=P_{\mathrm M}/2$ 的首个非零匹配解。采用的是从零脉冲面积出发的第一个单调 Rabi 分支；更长脉冲可能存在其他振荡分支，本图不把它们作为标定解。匹配不预设 $P_{\mathrm S}=50\%$，因此比例正确时的绝对概率仍须单独报告。
+
+\subsection{方波脉冲}
+对于输入持续时间为 $w$ 的方波，两束光的有效重叠时间为
+\begin{equation}
+ Q_{\mathrm{sq}}(L,w)=\max(w-\td,0),\qquad
+ \Theta_{\mathrm{sq}}=\Omega_0Q_{\mathrm{sq}}.
+ \label{eq:square}
+\end{equation}
+此处 $Q$ 是将归一化有效 Rabi 包络在时间上积分所得的量，单位为秒。对 $\td<w_{\mathrm M}$ 的非零 mirror 跃迁，令 $P_{\mathrm M}$ 由式~\eqref{eq:probability} 计算，首个 splitter 匹配宽度可写为
+\begin{equation}
+ w_{\mathrm S}^{\ast}
+ =\td+\frac{2}{\Omega_0}
+ \arcsin\!\sqrt{\frac{P_{\mathrm M}}{2}} .
+ \label{eq:squarematch}
+\end{equation}
+若 $\td\ge w_{\mathrm M}$，固定宽度 mirror 的两束方波没有时间重叠。在该模型中 $P_{\mathrm M}=0$；虽然 $P_{\mathrm S}=P_{\mathrm M}=0$ 可以形式上满足等式，二者不构成有意义的非零 $1:2$ 概率比，也不能据此得到有效干涉仪。
+
+\subsection{高斯脉冲}
+对输入光强 $I(t)=I_0\exp[-t^2/(2\sigma^2)]$，$\sigma=w/(2\sqrt{2\ln2})$。图中数值与绘图代码一致，分别将入射和反射光强在各自中心的 $\pm6\sigma$ 截断。两者重叠后，归一化有效 Rabi 包络的积分为
+\begin{equation}
+ Q_{\mathrm G}(L,w)=
+ \begin{cases}
+ \displaystyle e^{-\td^2/(8\sigma^2)}\sigma\sqrt{2\pi}\,
+ \mathrm{erf}\!\left(\frac{6\sigma-\td/2}{\sqrt{2}\sigma}\right),
+ & \td<12\sigma,\\[4pt]
+ 0, & \td\ge 12\sigma.
+ \end{cases}
+ \label{eq:gaussian}
+\end{equation}
+高斯脉冲面积为 $\Theta_{\mathrm G}=\Omega_0Q_{\mathrm G}$。在固定输入峰值和固定 $w_{\mathrm M}$ 的情况下，$Q_{\mathrm G}$ 随扫描的 splitter 宽度变化，因此不能先把 $\SI{60}{\micro\second}$ 的一半直接当成 $\pi/2$ 宽度。实际匹配宽度通过联立式~\eqref{eq:probability}、\eqref{eq:target} 和 \eqref{eq:gaussian} 数值求解。
+
+\section{匹配结果及传播距离的影响}
+图~\ref{fig:width} 的实线表示单个 splitter 脉冲的跃迁概率，灰色水平虚线为同一距离下固定 $\SI{60}{\micro\second}$ mirror 的跃迁概率一半。空心圆表示首个非零匹配点；各距离分别标定。短距离时，传播延迟相对于脉冲宽度较小，匹配值接近参考的 $\SI{30}{\micro\second}$。传播距离增加后，splitter 的重叠受到更强影响，匹配所需输入宽度上升。
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.96\linewidth]{01_splitter_width_matching.pdf}
+ \caption{固定输入峰值条件下的单脉冲跃迁概率匹配。两列分别为方波和高斯输入光强脉冲，四行依次对应 $L=\SI{150}{\metre}$、$\SI{1}{\kilo\metre}$、$\SI{3}{\kilo\metre}$ 和 $\SI{10}{\kilo\metre}$。彩色实线为 $P_{\mathrm S}$，水平虚线为 $P_{\mathrm M}/2$，空心圆为首个非零匹配点；竖向点线标示原始 $\SI{30}{\micro\second}$ 宽度。方波面板中的灰色区域表示扫描的 splitter 不发生重叠。$\SI{10}{\kilo\metre}$ 时固定的 $\SI{60}{\micro\second}$ 方波 mirror 本身无重叠，因此不存在非零匹配解。方波宽度为持续时间，高斯宽度为输入光强 FWHM。}
+ \label{fig:width}
+\end{figure}
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{各距离独立标定的首个非零匹配解。$P_{\mathrm M}$ 为固定 $\SI{60}{\micro\second}$ 单脉冲的跃迁概率；$P_{\mathrm S}$ 为匹配处的 splitter 概率。百分数经四舍五入，完整数值见绘图数据。}
+ \label{tab:match}
+ \begin{tabular}{llrrrr}\toprule
+ 形状 & $L$ (m) & $\td$ ($\mu$s) & $w_{\mathrm S}^{\ast}$ ($\mu$s) & $P_{\mathrm S}$ (\%) & $P_{\mathrm M}$ (\%) \\\midrule
+ 方波 & 150 & 1.001 & 30.99 & 49.97 & 99.93 \\
+ 高斯 & 150 & 1.001 & 30.02 & 50.00 & 100.00 \\
+ 方波 & 1000 & 6.671 & 36.09 & 48.49 & 96.98 \\
+ 高斯 & 1000 & 6.671 & 30.98 & 49.99 & 99.98 \\
+ 方波 & 3000 & 20.014 & 45.18 & 37.48 & 74.97 \\
+ 高斯 & 3000 & 20.014 & 36.59 & 49.32 & 98.65 \\
+ 方波 & 10000 & 66.713 & 无非零解 & -- & 0 \\
+ 高斯 & 10000 & 66.713 & 52.64 & 19.12 & 38.25 \\\bottomrule
+ \end{tabular}
+\end{table}
+
+在 $\SI{3}{\kilo\metre}$，方波的匹配序列为约 $45.18$--$60$--$\SI{45.18}{\micro\second}$，对应 $P_{\mathrm S}\simeq37.48\%$ 和 $P_{\mathrm M}\simeq74.97\%$；高斯脉冲约为 $36.59$--$60$--$\SI{36.59}{\micro\second}$，对应 $49.32\%$ 和 $98.65\%$。在 $\SI{10}{\kilo\metre}$，$\td\simeq\SI{66.71}{\micro\second}$，超过固定方波 mirror 的输入持续时间，故不存在非零方波匹配解。高斯脉冲仍有有限尾部重叠：在本参考强度下，mirror 概率约 $38.25\%$，splitter 的匹配宽度约 $\SI{52.64}{\micro\second}$，概率约 $19.12\%$。该序列满足概率比例，但并不达到理想 $50\%$ 和 $100\%$ 的绝对效率。
+
+必须强调，零延迟参考条件下的 $\SI{60}{\micro\second}$ 高斯 $\pi$ 脉冲，在固定输入峰值且 $L=\SI{10}{\kilo\metre}$ 时不再是 $\pi$ 脉冲；表~\ref{tab:match} 的 $\SI{52.64}{\micro\second}$ 结果对应的是这一固定输入条件。如果先在 $\SI{10}{\kilo\metre}$ 处重新调整峰值，使 $\SI{60}{\micro\second}$ mirror 真正达到 $\pi$ 面积，所得 splitter 标定问题将具有不同的输入参数，不能把两个结果混同。
+
+\section{对称主路径相位响应及效率损失}
+单脉冲概率匹配与干涉相位响应需要分别讨论。为考察其关系，考虑共振二能级模型中的两条选定 Mach--Zehnder 主路径：两条路径在首末脉冲之间分别经历互补的未跃迁和跃迁过程，并通过中间跃迁交换；假设它们在输出时相干重叠。令两个 splitter 的实际面积均为 $a$，mirror 的实际面积为 $b$。在每个脉冲内，$\theta_j(t)$ 表示从该脉冲开始积累的面积。
+
+对脉冲面积 $\Theta$ 和相位 $\phi$，程序采用的共振二能级旋转为
+\begin{equation}
+ U(\Theta,\phi)=
+ \begin{pmatrix}
+ \cos(\Theta/2)&-\ii e^{-\ii\phi}\sin(\Theta/2)\\
+ -\ii e^{\ii\phi}\sin(\Theta/2)&\cos(\Theta/2)
+ \end{pmatrix}.
+ \label{eq:rotation}
+\end{equation}
+若相位阶跃 $\delta\phi$ 发生在脉冲内部、此时面积已经积累 $\theta$，该脉冲被分解为 $U(\Theta-\theta,\phi+\delta\phi)U(\theta,\phi)$，并对之后的脉冲施加同一相位阶跃。令 $U_j$ 为三个相应脉冲矩阵，选择输出态 $1$ 的两条主路径振幅
+\begin{equation}
+ A=(U_3)_{11}(U_2)_{10}(U_1)_{00},\quad
+ B=(U_3)_{10}(U_2)_{01}(U_1)_{10}.
+ \label{eq:paths}
+\end{equation}
+对两路径的相对相位 $\arg(B/A)$ 在 $\delta\phi=0$ 处求导，并选取第一自由演化平台为 $+1$ 的符号约定，可得到有限脉冲内部的主路径灵敏度函数：
+\begin{equation}
+ s_{\mathrm{MZ}}(t)=
+ \begin{cases}
+ \displaystyle\frac{\sin\theta_1(t)}{\sin a}, & \text{第一脉冲内},\\[5pt]
+ \displaystyle\frac{\sin[b/2-\theta_2(t)]}{\sin(b/2)}, & \text{中间脉冲内},\\[5pt]
+ \displaystyle-\frac{\sin[a-\theta_3(t)]}{\sin a}, & \text{第三脉冲内}.
+ \end{cases}
+ \label{eq:main_s}
+\end{equation}
+两段自由演化的平台分别为 $+1$ 和 $-1$，序列外为零。该表达式适用于主干涉项非零、分母不为零的情况。首末有效脉冲互为时间反演且中间有效脉冲关于其中心对称时，整个 $s_{\mathrm{MZ}}(t)$ 关于序列中心反对称。其局部相对光相位传递函数为
+\begin{equation}
+ H_{\mathrm{MZ}}(f)=n\int_{-\infty}^{\infty}
+ \frac{\dd s_{\mathrm{MZ}}}{\dd t}\,e^{-\ii2\pi ft}\,\dd t.
+ \label{eq:transfer}
+\end{equation}
+在上述对称条件下，足够低频时 $H_{\mathrm{MZ}}(f)$ 的最低阶通常为 $O(f^2)$，即功率传递呈 $O(f^4)$。这是对\emph{选定主路径相位响应}的结论，而非对任意总输出读出方式的保证。
+
+式~\eqref{eq:main_s} 还说明一个重要的逻辑边界：在该理想化主路径模型中，\emph{保持首末脉冲的对称性}已经使自由演化平台为 $+1$ 和 $-1$；$P_{\mathrm M}=2P_{\mathrm S}$ 本身不是这一对称抵消的充分证明，也不是必要条件。宽度匹配的直接作用是按可测的单脉冲概率约束，调整 splitter 与 mirror 的分束比例；有限脉冲宽度改变后，式~\eqref{eq:transfer} 的高频响应仍可能改变。
+
+归一化相位响应不包含信号振幅损失。对上述两条选定路径，若概率按输入单原子归一化且两条路径完全相干重叠，主路径概率条纹的余弦项振幅为
+\begin{equation}
+ B_{\mathrm{MZ}}=\frac12\sin^2 a\,\sin^2(b/2)
+ =2P_{\mathrm S}(1-P_{\mathrm S})P_{\mathrm M}.
+ \label{eq:contrast}
+\end{equation}
+理想 $P_{\mathrm S}=1/2$、$P_{\mathrm M}=1$ 时，$B_{\mathrm{MZ}}=0.5$。在匹配后的 $\SI{3}{\kilo\metre}$ 算例中，方波和高斯波的 $B_{\mathrm{MZ}}$ 分别约为 $0.351$ 和 $0.493$；$\SI{10}{\kilo\metre}$ 高斯算例约为 $0.118$。这些数值描述所选两路径项，而非包含额外路径与真实波包重叠后的完整实验对比度。它们说明：即使概率比例匹配且归一化主路径响应保持对称，绝对信号仍可能降低。
+
+\section{适用边界和后续验证}
+固定输入光强、延长首末脉冲，提供了一种不依赖逐脉冲峰值光强调节的概率匹配方法。图~\ref{fig:width} 和表~\ref{tab:match} 在当前模型中给出了可直接用于下一步参数比较的宽度；但匹配单脉冲\emph{总}跃迁概率，并不能单独证明原子云中每个速度组都匹配，也不能保证真实干涉仪的所有路径或输出概率响应都保持理想形式。延长脉冲还可能改变速度选择性与有限脉冲滤波，实际条纹对比度取决于动量分布、波包相干重叠及其他衍射路径\cite{Fang2018,Siemss2020,Jenewein2022}。
+
+因此，下一步应在选定的脉冲宽度下，分别计算或测量主路径相位响应、实际输出条纹和相应对比度，并在需要时引入多动量态与原子云分布。对于 $\SI{10}{\kilo\metre}$ 方波，若希望获得非零 mirror 跃迁，还需放宽“mirror 宽度固定为 $\SI{60}{\micro\second}$”的条件，使其宽度大于往返传播延迟；这一扩展不属于图~\ref{fig:width} 的已计算范围。
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Cheinet2008} P.~Cheinet \emph{et al.}, Measurement of the sensitivity function in a time-domain atomic interferometer, \emph{IEEE Transactions on Instrumentation and Measurement} \textbf{57}, 1141--1148 (2008), \href{https://doi.org/10.1109/TIM.2007.915148}{doi:10.1109/TIM.2007.915148}.
+\bibitem{Fang2018} B.~Fang \emph{et al.}, Improving the phase response of an atom interferometer by means of temporal pulse shaping, \emph{New Journal of Physics} \textbf{20}, 023020 (2018), \href{https://doi.org/10.1088/1367-2630/aaa37c}{doi:10.1088/1367-2630/aaa37c}.
+\bibitem{Siemss2020} J.-N.~Siem\ss{} \emph{et al.}, Analytic theory for Bragg atom interferometry based on the adiabatic theorem, \emph{Physical Review A} \textbf{102}, 033709 (2020), \href{https://doi.org/10.1103/PhysRevA.102.033709}{doi:10.1103/PhysRevA.102.033709}.
+\bibitem{Jenewein2022} J.~Jenewein \emph{et al.}, Bragg-diffraction-induced imperfections of the signal in retroreflective atom interferometers, \emph{Physical Review A} \textbf{105}, 063316 (2022), \href{https://doi.org/10.1103/PhysRevA.105.063316}{doi:10.1103/PhysRevA.105.063316}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,graphicx,booktabs,microtype,xcolor,tikz}
+\usepackage{hyperref,fancyhdr,float}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Bragg Gradiometer Response: Theory and User Manual}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Bragg Gradiometer Response}\fancyhead[R]{Theory and User Manual}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\far}{\mathrm{far}}
+\newcommand{\near}{\mathrm{near}}
+\newcommand{\AI}{\mathrm{AI}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\title{\textbf{Bragg Gradiometer Response}\\[3mm]\large A step-by-step theory and user manual}
+\author{Technical manual for the finite-pulse long-baseline application}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+This manual explains the calculations implemented in the Bragg finite-pulse long-baseline gradiometer application. Starting from the retroreflected geometry, it develops the pulse-overlap model, selected-path sensitivity, response to laser frequency modulation, and common-mode residual due to mirror displacement. It then explains the time-domain simulation, normalisations, worked examples and model limitations.
+\end{abstract}
+\tableofcontents\newpage
+\section{The physical question and geometry}
+Two atom interferometers (AIs) share a Bragg beam retroreflected by a mirror. A three-pulse sequence splits, redirects and recombines atomic momentum states. A change in the phase of the Bragg light can change each AI phase. The gradiometer compares the two phases: identical contributions can cancel, while a differential response remains.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=stealth,thick]
+\draw[fill=black!65] (0,-.28) rectangle (.07,.28);
+\draw[->,blue!70!black] (6.7,.1) -- (.16,.1) node[midway,above]{incident light};
+\draw[->,red!70!black] (.16,-.1) -- (6.7,-.1) node[midway,below]{reflected light};
+\fill[orange!90!black] (1.7,0) circle (2.3pt);\fill[blue!70!black] (5.8,0) circle (2.3pt);
+\node[below=7mm] at (0,0) {Mirror};\node[below=7mm,align=center] at (1.7,0) {Near AI\\$D_{\near}$};\node[below=7mm,align=center] at (5.8,0) {Far AI\\$D_{\far}$};
+\draw[<->] (1.7,-1.8) -- node[fill=white,inner sep=2pt] {$L=D_{\far}-D_{\near}$} (5.8,-1.8);
+\end{tikzpicture}\caption{Geometry and distance definitions; not to scale.}\end{figure}
+The user enters $D_{\near}$ and $D_{\far}$, and the application calculates $L=D_{\far}-D_{\near}$. The required ordering is $D_{\far}>D_{\near}\ge0$. For AI $i$, the round-trip and single-trip times are
+\begin{equation}\tau_i=\frac{2D_i}{c},\qquad t_i=\frac{D_i}{c}.\label{eq:delays}\end{equation}
+These times play different roles for laser-frequency modulation and mirror motion. The effective centres of the two AI pulse sequences are synchronised, with centre-to-centre separation $T$.
+
+There are two different inputs. First, an optical laser-frequency modulation changes the relative phase between the incident and reflected light. Second, motion of the mirror changes the phase of the reflected light. The corresponding transfer functions must be treated separately.
+
+\section{From input pulses to effective Bragg coupling}
+\subsection{Local optical overlap}
+Let $I_j(t)$ be the intensity envelope of pulse $j$. At AI $i$ the reflected copy is delayed by $\tau_i$. Assuming equal peak intensities and no reflection loss, the two-photon Rabi frequency is
+\begin{equation}\Omega_{i,j}(t)=\Omega_{0,j}\frac{\sqrt{I_j(t)I_j(t-\tau_i)}}{I_{0,j}}.\label{eq:overlap}\end{equation}
+The effective pulse centre lies halfway between incident and reflected centres. Its area is $\theta_{i,j}=\int\Omega_{i,j}(t)\dd t$. For a resonant two-level atom initially in one momentum state, the transition probability is
+\begin{equation}P_{i,j}=\sin^2(\theta_{i,j}/2).\label{eq:prob}\end{equation}
+An ideal splitter has area $\pi/2$ and probability $1/2$; an ideal mirror has area $\pi$ and probability 1.
+
+\subsection{Square pulse}
+For a square input pulse of duration $w_j$, the effective overlap duration and area are
+\begin{equation}w^{\rm eff}_{i,j}=w_j-\tau_i,\qquad\theta_{i,j}=\Omega_{0,j}(w_j-\tau_i),\quad w_j>\tau_i.\label{eq:square}\end{equation}
+When $w_j\le\tau_i$ the pulses do not overlap in this model; the application reports an invalid configuration.
+
+\subsection{Gaussian pulse}
+For an intensity envelope $I(t)=I_0e^{-t^2/(2\sigma^2)}$, the intensity full width at half maximum (FWHM) is $w=2\sqrt{2\ln2}\,\sigma$. Equation~\eqref{eq:overlap} gives an effective Gaussian Rabi envelope of the same FWHM but a reduced peak:
+\begin{equation}\Omega_{i,j}(t)=\Omega_{0,j}e^{-\tau_i^2/(8\sigma_j^2)}e^{-(t-t_{c,j})^2/(2\sigma_j^2)}.\label{eq:gaussian}\end{equation}
+The application truncates this effective envelope at $t_{c,j}\pm6\sigma_j$, giving the area
+\begin{equation}\theta_{i,j}=\Omega_{0,j}e^{-\tau_i^2/(8\sigma_j^2)}\sigma_j\sqrt{2\pi}\,\operatorname{erf}\!\left(\frac{6}{\sqrt2}\right).\end{equation}
+This is the implemented numerical approximation to an infinite Gaussian.
+
+\section{Choosing the pulse settings}
+\subsection{Fixed input widths}
+The user specifies input splitter and mirror widths; the third pulse equals the first. The default is $30$--$60$--$30\unit{\mu s}$. Each input peak is separately calibrated at zero delay to the corresponding ideal pulse area. Both AIs receive the same input sequence but may have different effective areas. Gaussian input widths are intensity FWHMs.
+
+\subsection{Fixed effective mirror width at the far AI}
+The user specifies the far effective mirror width $w_M^{\rm eff}$: square overlap duration or Gaussian Rabi FWHM. The common peak rate is calibrated so a zero-delay mirror pulse of that width has area $\pi$. For a square pulse,
+\begin{equation}w_M^{\rm cmd}=w_M^{\rm eff}+\tau_{\far}.\end{equation}
+For a Gaussian, the commanded intensity FWHM is $w_M^{\rm eff}$; the finite-delay peak reduction in Eq.~\eqref{eq:gaussian} is retained, so far-AI mirror probability is not generally 1. The splitter command width is adjusted, using the same input peak, so that
+\begin{equation}P_{S,\far}=\frac{P_{M,\far}}{2}.\label{eq:matching}\end{equation}
+The program chooses the smallest-area solution. Probability matching does not guarantee an ideal mirror or ideal operation at the near AI.
+
+\subsection{Example: square pulse and 3000 m baseline}
+For $D_{\near}=2.23\unit m$, $D_{\far}=3002.23\unit m$ and $w_M^{\rm eff}=60\unit{\mu s}$, the far delay is $20.0287\unit{\mu s}$. The input splitter and mirror durations are $50.0287$ and $80.0287\unit{\mu s}$. Far effective durations are $30$ and $60\unit{\mu s}$; near effective durations are approximately $50.0138$ and $80.0138\unit{\mu s}$. Equation~\eqref{eq:prob} then gives:
+\begin{center}\begin{tabular}{lcc}\toprule & Splitter probability & Mirror probability\\\midrule Far AI & 0.500 & 1.000\\Near AI & 0.933 & 0.750\\\bottomrule\end{tabular}\end{center}
+The far-optimised sequence is not a balanced sequence at the near AI.
+
+\section{Selected-path sensitivity and atomic response}
+\subsection{Sensitivity to an optical phase step}
+The model follows two selected Mach--Zehnder paths. Let $s_i(t)$ describe the first-order relative path-phase change produced by a small local optical-phase step at time $t$, with its sign chosen so it equals $+1$ between the first and middle pulses and $-1$ between the middle and final pulses. It is zero outside the sequence.
+
+Let the first and final pulse areas be $a_i$, the mirror area be $b_i$, and $\theta_{i,j}(t)$ the area accumulated from the start of pulse $j$. When the denominators are nonzero, the sensitivity within each pulse is
+\begin{equation}s_i(t)=\begin{cases}
+\sin\theta_{i,1}(t)/\sin a_i,&\text{first pulse},\\
+\sin[b_i/2-\theta_{i,2}(t)]/\sin(b_i/2),&\text{middle pulse},\\
+-\sin[a_i-\theta_{i,3}(t)]/\sin a_i,&\text{final pulse}.
+\end{cases}\label{eq:sensitivity}\end{equation}
+For symmetric pulse envelopes the function is antisymmetric about the middle pulse. A magnitude above 1 is possible when the splitter is nonideal: the selected-path phase response is normalised by a small interference term. This does not by itself mean a stronger measurable signal.
+
+\subsection{Atomic transfer function}
+With Fourier convention $\widetilde g(f)=\int g(t)e^{-i2\pi ft}\dd t$, define
+\begin{equation}H_{\AI,i}(f)=\int\frac{\dd s_i}{\dd t}e^{-i2\pi ft}\dd t.\label{eq:hai}\end{equation}
+The program integrates over the effective pulses. The overall sign depends on phase-step and output-phase conventions; theory and simulation use the same convention. Pulse and sensitivity plots compress the free-evolution gaps for display; the Fourier calculation uses the physical time $T$.
+
+For ideal instantaneous pulses,
+\begin{equation}|H_{\AI,\rm ideal}(f)|^2=16\sin^4(\pi fT).\label{eq:ideal}\end{equation}
+This is the black dashed reference in the frequency-response panels. For $T=250\unit{ms}$ its first maximum is at $2\unit{Hz}$, with value 16.
+
+\subsection{Interference amplitude}
+For the selected paths with full spatial overlap, the cosine amplitude in output probability is
+\begin{equation}B_{\rm paths}=\frac12\sin^2 a_i\,\sin^2(b_i/2).\label{eq:amplitude}\end{equation}
+It is 0.5 for ideal pulses. Equation~\eqref{eq:hai} does not contain this amplitude loss. The interface reports $B_{\rm paths}$ separately. Near zero path-interference amplitude, the selected-path phase is ill-defined; sufficiently small denominators are rejected.
+
+\section{Laser frequency modulation: light to gradiometer}
+\subsection{Optical propagation}
+Let $\delta\nu(t)$ be the optical frequency perturbation. Under ideal retroreflection, the local optical phase at AI $i$ is, up to an overall sign,
+\begin{equation}\delta\phi_i(t)=2\pi\int_{t-\tau_i}^{t}\delta\nu(u)\dd u.\label{eq:freqintegral}\end{equation}
+For sinusoidal modulation of amplitude $\delta\nu_0$, define $\sinc z=\sin(\pi z)/(\pi z)$ and $\delta k=2\pi\delta\nu_0/c$. Relative to the low-frequency optical-phase amplitude $2\pi\tau_i\delta\nu_0=2\delta kD_i$, the complex propagation response is
+\begin{equation}G_i(f)=e^{-i\pi f\tau_i}\sinc(f\tau_i).\label{eq:prop}\end{equation}
+This expression uses the incident frequency at the same AI as its time reference. At $f\tau_i\ll1$, $G_i\simeq1$; at higher frequencies both magnitude and phase matter.
+
+\subsection{Common reference and normalisation}
+The program references the source modulation to the incident field at the far AI; the incident field reaches the near AI later by $L/c$. Thus
+\begin{equation}p_{\far}=e^{-i\pi f\tau_{\far}}\sinc(f\tau_{\far}),\qquad p_{\near}=e^{-i2\pi fL/c}e^{-i\pi f\tau_{\near}}\sinc(f\tau_{\near}).\end{equation}
+A common time reference is essential before complex subtraction. The individually normalised AI responses are
+\begin{equation}\mathcal H_{\far}=H_{\AI,\far}p_{\far},\qquad\mathcal H_{\near}=H_{\AI,\near}p_{\near}.\end{equation}
+Each is normalised by its own low-frequency phase $2\delta kD_i$; finite-frequency propagation remains in the response. At $D_{\near}=0$, the individually normalised near response is undefined and omitted.
+
+The gradiometer response is obtained by subtracting the physical complex AI phases first, and then dividing by $2\delta kL$:
+\begin{equation}\boxed{\mathcal H_{\rm grad}(f)=\frac{D_{\far}H_{\AI,\far}p_{\far}-D_{\near}H_{\AI,\near}p_{\near}}{L}.}\label{eq:gradient}\end{equation}
+It remains defined at $D_{\near}=0$. If propagation delays are negligible and the two AI responses match, the three normalised curves approach the same $|H_{\AI}|^2$. The input is \emph{optical} frequency modulation; RF-to-optical conversion must be specified separately.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{frequency_example.pdf}\caption{Example theory and independent time-domain simulation for $D_{\near}=2.23\unit m$ and two baselines, using far-optimised square pulses. The gradiometer normalisation follows Eq.~\eqref{eq:gradient}. Low-frequency results are pointwise; high-frequency results are local power means.}\end{figure}
+
+\section{Mirror motion and common-mode rejection}
+\subsection{Mirror displacement to local phase}
+For a small displacement $x_m(t)$ along the optical axis, the reflected light acquires a phase change of magnitude $2kx_m$, where $k=2\pi/\lambda$. This phase perturbation travels one way from the mirror to an AI:
+\begin{equation}\delta\phi_{m,i}(t)=\pm2k\,x_m\!\left(t-\frac{D_i}{c}\right).\end{equation}
+The arrival-time difference between AIs is $L/c$, not $2L/c$. The implemented model keeps this phase perturbation but neglects changes to the pulse envelope from mirror displacement.
+
+\subsection{Differential residual}
+Using the same mirror-motion reference for both AIs,
+\begin{equation}H_{m,i}(f)=\kappa H_{\AI,i}(f)e^{-i2\pi fD_i/c},\qquad |\kappa|=2k.\end{equation}
+The residual is $H_{m,\rm diff}=H_{m,\far}-H_{m,\near}$. The plotted residual-to-reference ratio is
+\begin{equation}\boxed{R_m(f)=10\log_{10}\!\left[\frac{|H_{m,\far}-H_{m,\near}|^2}{\bigl(|H_{m,\far}|^2+|H_{m,\near}|^2\bigr)/2}\right]\unit{dB}.}\label{eq:cmrr}\end{equation}
+The common factor $2k$ cancels. More negative values indicate a smaller residual relative to the single-AI reference. The inverse convention, also called CMRR in some contexts, has the opposite dB sign. Near a vanishing reference response the ratio is ill-conditioned and should not be interpreted as a physical noise floor.
+
+\subsection{Delay-only reference}
+For identical atomic responses and simultaneous effective pulse centres,
+\begin{equation}\frac{|H_{m,\rm diff}|^2}{|H_{m,\rm single}|^2}=4\sin^2\!\left(\frac{\pi fL}{c}\right).\label{eq:delayonly}\end{equation}
+This pointwise result is the dashed mirror-plot reference. For different effective pulses, Eq.~\eqref{eq:cmrr} retains both pulse mismatch and propagation delay, combined as complex amplitudes.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{mirror_example.pdf}\caption{Illustrative mirror-displacement residuals for two baselines, pulse shapes and width modes. Coloured lines are ratios of $4\unit{Hz}$ window-averaged powers; dashed lines are the pointwise delay-only reference. A measured mirror noise spectrum is not included.}\end{figure}
+
+\section{Time-domain simulation}
+At each selected frequency the code applies two inputs whose modulation phases differ by $90^\circ$. For frequency modulation it obtains local optical phase from Eq.~\eqref{eq:freqintegral}; for mirror motion it uses the delayed phase at each AI. Both AIs share the same physical input and appropriate propagation times.
+
+Each pulse is divided into time steps. During a step of duration $\Delta t$, the local Rabi rate and optical phase $\phi$ are evaluated at the midpoint. The resonant two-state propagator is
+\begin{equation}U_{\Delta t}=\begin{pmatrix}
+\cos(\Omega\Delta t/2)&-i e^{-i\phi}\sin(\Omega\Delta t/2)\\
+-i e^{i\phi}\sin(\Omega\Delta t/2)&\cos(\Omega\Delta t/2)
+\end{pmatrix}.\end{equation}
+Matrices are multiplied chronologically for each pulse. The code forms the two selected path amplitudes and extracts their relative phase. Positive and negative small input amplitudes are evaluated with a central difference. The two input quadratures yield a complex response; the two AI responses are combined using the same normalisations as theory. Open circles in the GUI show these simulation results.
+
+The simulation-point count and time steps are adjustable. Increasing the step count provides a practical convergence check. Theory--simulation agreement validates these calculations within the chosen model; it is not independent experimental validation.
+
+\section{Using and interpreting the application}
+\begin{enumerate}
+\item Enter the near and far AI--mirror distances. Their difference is the displayed baseline.
+\item Select square or Gaussian pulses and a width mode, then set the widths and $T$. In fixed-far mode the splitter command width is obtained from Eq.~\eqref{eq:matching}.
+\item Set frequency ranges and click \textbf{Calculate theory}; use \textbf{Run time-domain simulation} to add numerical points. Computation runs in the background.
+\item Read the geometry, pulse envelopes and sensitivity functions. Intensity traces refer to the far AI; effective Rabi envelopes are shown for both AIs. Free-evolution gaps are compressed only in these time-domain displays.
+\item In the frequency panels, compare the normalised near, far and differential responses to Eq.~\eqref{eq:ideal}. The low panel is pointwise; the high panel averages power over a frequency window of width $1/T$. For the ideal instantaneous AI this average is 6.
+\item In the mirror plot, low-frequency values are pointwise. The high-frequency curve is the \emph{ratio of window-averaged powers}, not an average of pointwise dB values; it is a display statistic, not a physical filter.
+\item \textbf{Export figure and CSV} saves the figure, a frequency-response CSV and a separate mirror-rejection CSV.
+\end{enumerate}
+
+\section{Model boundaries}
+\begin{itemize}
+\item The model uses free-space retroreflection and resonant two-level first-order Bragg dynamics. It omits cavity response, detuning, velocity spread, additional momentum states and measured technical-noise spectra.
+\item Equation~\eqref{eq:amplitude} assumes the selected paths are coherent and fully overlap spatially. The transfer function itself is a normalised path-phase response.
+\item Strongly nonideal pulses can populate additional paths. A separate full two-state calculation, in which other branches are coherently combined and the final-pulse phase is scanned, showed that total fringe-phase response can differ substantially from the selected-path response. That calculation also lacks spatial wave-packet separation. Neither model alone establishes the experimental rejection for severe pulse mismatch.
+\item No mirror noise spectrum is assumed. With a measured one-sided displacement PSD $S_x(f)$ and an appropriate validated displacement-to-differential-phase response, one can calculate $S_{\Delta\Phi}(f)=|H_{m,\rm diff}(f)|^2S_x(f)$ using consistent units and spectral conventions.
+\item Features near zeros and very small reference denominators require care. Numerical convergence and the physical readout must be checked before interpreting them as performance limits.
+\end{itemize}
+\end{document}
+
